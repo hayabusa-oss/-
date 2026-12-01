@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sand: #FDFBF7;
+  --color-coral: #FF7E67;
+  --color-coral-light: #FFF0ED;
+  --color-coral-dark: #E8634B;
+  --color-ocean: #00A8B5;
+  --color-ocean-light: #E6F7F8;
+  --color-ocean-dark: #00828C;
+  --color-palm: #2E8B57;
+}
+
+@layer base {
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: #FDFBF7;
+    background-image: radial-gradient(#00A8B515 1px, transparent 1px), radial-gradient(#FF7E6715 1px, #FDFBF7 1px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    color: #334155;
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+.font-cute {
+  font-family: 'Jua', sans-serif;
+}
+
+/* Custom editable styling */
+[contenteditable="true"] {
+  outline: none;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+  padding: 2px 6px;
+  min-height: 1.5em;
+  display: inline-block;
+  min-width: 40px;
+}
+[contenteditable="true"]:hover {
+  background-color: rgba(0, 168, 181, 0.08);
+}
+[contenteditable="true"]:focus {
+  background-color: #ffffff;
+  box-shadow: 0 0 0 2px #00A8B5;
+}
+[contenteditable="true"]:empty:before {
+  content: attr(data-placeholder);
+  color: #94A3B8;
+  font-style: italic;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FDFBF7;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Mobile / Tablet Shell Preview Mode */
+body.force-mobile #app-shell {
+  max-width: 430px;
+  margin: 1rem auto;
+  border-radius: 2.25rem;
+  border: 8px solid #1E293B;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+  overflow-x: hidden;
+  background-color: #FDFBF7;
+  min-height: 85vh;
+}
+
+body.force-tablet #app-shell {
+  max-width: 768px;
+  margin: 1rem auto;
+  border-radius: 2rem;
+  border: 8px solid #1E293B;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+  overflow-x: hidden;
+  background-color: #FDFBF7;
+  min-height: 85vh;
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white !important;
+    background-image: none !important;
+    padding-bottom: 0 !important;
+  }
+  #app-shell {
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-block {
+    display: block !important;
+  }
+  .shadow-md, .shadow-lg, .shadow-sm {
+    box-shadow: none !important;
+    border: 1px solid #E2E8F0 !important;
+  }
+}
+
